@@ -1,0 +1,142 @@
+:root {
+    --primary: #4361ee;
+    --secondary: #3f37c9;
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    --text-dark: #2d3436;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: var(--bg-gradient);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-wrapper {
+    width: 100%;
+    max-width: 900px;
+    padding: 20px;
+}
+
+.signup-container {
+    background: var(--white);
+    display: flex;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    min-height: 550px;
+}
+
+.info-side {
+    flex: 1;
+    background: linear-gradient(rgba(67, 97, 238, 0.9), rgba(63, 55, 201, 0.9)), 
+                url('https://images.unsplash.com/photo-1523050335392-9bef867a0578?auto=format&fit=crop&w=800&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: white;
+    text-align: center;
+}
+
+.info-content h2 { font-size: 2.2rem; margin-bottom: 15px; }
+.info-content p { opacity: 0.9; font-weight: 300; }
+
+.form-side {
+    flex: 1.2;
+    padding: 50px;
+    background: var(--white);
+}
+
+.form-header { margin-bottom: 40px; }
+.form-header h2 { color: var(--text-dark); font-size: 1.8rem; }
+.form-header p { color: #636e72; font-size: 0.9rem; }
+
+.input-box {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.input-box input, .input-box select {
+    width: 100%;
+    padding: 10px 0;
+    font-size: 16px;
+    color: var(--text-dark);
+    border: none;
+    border-bottom: 2px solid #dfe6e9;
+    outline: none;
+    background: transparent;
+    transition: 0.3s;
+}
+
+.input-box label {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    color: #b2bec3;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.input-box input:focus ~ label,
+.input-box input:valid ~ label,
+.input-box select:focus ~ label,
+.input-box select:valid ~ label {
+    top: -15px;
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.input-box input:focus, .input-box select:focus {
+    border-bottom: 2px solid var(--primary);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+}
+
+.submit-btn:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(67, 97, 238, 0.4);
+}
+
+.login-link {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #636e72;
+}
+
+.login-link a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .info-side { display: none; }
+    .signup-container { max-width: 450px; }
+}

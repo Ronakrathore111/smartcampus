@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Student Dashboard</title>
+    <link rel="stylesheet" href="/css/student-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+        <div class="student-header">Student</div>
+
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" id="nav-dashboard" onclick="showView('dashboard')">
+                <i class="fas fa-chart-line"></i>
+                Dashboard
+            </a>
+
+            <!-- ✅ NEW -->
+            <a href="#" class="nav-item" id="nav-courses" onclick="showView('courses')">
+                <i class="fas fa-book"></i>
+                My Courses
+            </a>
+
+            <a href="#" class="nav-item" id="nav-attendance" onclick="showView('attendance')">
+                <i class="fas fa-user-check"></i>
+                Attendance
+            </a>
+
+            <a href="#" class="nav-item" id="nav-marks" onclick="showView('marks')">
+                <i class="fas fa-graduation-cap"></i>
+                Marks
+            </a>
+
+            <a href="/logout" class="nav-item logout">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </a>
+        </nav>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+
+        <header class="dashboard-title">
+            <h1>Student Dashboard</h1>
+            <p class="welcome-message">
+                Welcome, <strong id="studentName">Student</strong>!
+            </p>
+        </header>
+
+        <!-- ================= DASHBOARD ================= -->
+        <div id="view-dashboard" class="content-view active-view">
+
+            <section class="metrics-cards">
+                <div class="metric-card attendance-card">
+                    <div class="card-title">Overall Attendance</div>
+                    <div class="card-value" id="overallAttendance">--%</div>
+                </div>
+
+                <div class="metric-card marks-card">
+                    <div class="card-title">Average Marks</div>
+                    <div class="card-value" id="averageMarks">--%</div>
+                </div>
+            </section>
+
+            <section class="quick-summary">
+                <h2>Quick Summary</h2>
+                <p>Use the sidebar to view courses, attendance, and marks.</p>
+            </section>
+        </div>
+
+        <!-- ================= MY COURSES ================= -->
+        <div id="view-courses" class="content-view hidden-view">
+            <section class="details-section">
+                <h2><i class="fas fa-book"></i> My Courses</h2>
+
+                <div id="studentCoursesList" class="courses-grid">
+                    <!-- Loaded via student-courses.js -->
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= ATTENDANCE ================= -->
+        <div id="view-attendance" class="content-view hidden-view">
+            <section class="details-section attendance-details">
+                <h2><i class="fas fa-book-open"></i> Course-wise Attendance</h2>
+
+                <div id="attendanceList" class="attendance-list">
+                    <!-- Loaded via student-attendance.js -->
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= MARKS ================= -->
+        <div id="view-marks" class="content-view hidden-view">
+  <section class="details-section marks-details">
+    <h2><i class="fas fa-graduation-cap"></i> My Marks</h2>
+
+    <table class="data-table marks-table">
+      <thead>
+        <tr>
+          <th>Course</th>
+          <th>Assessment</th>
+          <th>Marks</th>
+          <th>Percentage</th>
+        </tr>
+      </thead>
+      <tbody id="studentMarksTable"></tbody>
+    </table>
+  </section>
+</div>
+
+
+    </main>
+</div>
+
+<!-- ================= COMMON VIEW SWITCH ================= -->
+<script>
+function showView(viewId) {
+    document.querySelectorAll('.content-view').forEach(v => {
+        v.classList.remove('active-view');
+        v.classList.add('hidden-view');
+    });
+
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+    document.getElementById('view-' + viewId)?.classList.add('active-view');
+    document.getElementById('view-' + viewId)?.classList.remove('hidden-view');
+    document.getElementById('nav-' + viewId)?.classList.add('active');
+
+    // trigger loaders
+    if (viewId === 'courses') loadStudentCourses();
+    if (viewId === 'attendance') loadStudentAttendance();
+    if (viewId === 'marks') loadStudentMarks();
+    if (viewId === 'attendance' && typeof loadStudentAttendance === 'function') {
+  loadStudentAttendance();
+}
+
+}
+</script>
+
+<!-- ================= STUDENT JS FILES ================= -->
+<script src="/js/student-dashboard.js"></script>
+<script src="/js/student-courses.js"></script>
+<script src="/js/student-attendance.js"></script>
+<script src="/js/student-marks.js"></script>
+
+</body>
+</html>

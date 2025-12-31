@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCampus | Signup</title>
+    <link rel="stylesheet" href="/css/signup.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="main-wrapper">
+    <div class="signup-container">
+        <div class="info-side">
+            <div class="info-content">
+                <h2>Join our Community</h2>
+                <p>Unlock your academic potential with SmartCampus.</p>
+                <div class="circle-animation"></div>
+            </div>
+        </div>
+
+        <div class="form-side">
+            <div class="form-header">
+                <h2>Create Account</h2>
+                <p>Enter your details below</p>
+            </div>
+
+            <form method="POST" action="/signup">
+                <div class="input-box">
+                    <input type="text" name="name" required>
+                    <label>Full Name</label>
+                </div>
+
+                <div class="input-box">
+                    <input type="email" name="email" required>
+                    <label>Email Address</label>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" name="password" required>
+                    <label>Password</label>
+                </div>
+
+                <div class="input-box">
+                    <select name="role" required>
+                        <option value="" disabled selected hidden></option>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                    </select>
+                    <label class="select-label">Select Role</label>
+                </div>
+
+                <button type="submit" class="submit-btn">Get Started</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Teacher Panel</title>
+
+  <link rel="stylesheet" href="/css/teacher-style.css" />
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+</head>
+<body>
+
+<div class="dashboard-container">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="admin-header">Teacher</div>
+
+    <nav class="nav-menu">
+      <a href="#" class="nav-item active"
+         onclick="showSection('dashboard', event)">
+        <i class="fas fa-home"></i> Dashboard
+      </a>
+
+      <a href="#" class="nav-item"
+         onclick="showSection('myCourses', event)">
+        <i class="fas fa-book"></i> My Courses
+      </a>
+
+      <a href="#" class="nav-item"
+         onclick="showSection('attendance', event)">
+        <i class="fas fa-calendar-check"></i> Attendance
+      </a>
+
+      <a href="#" class="nav-item"
+         onclick="showSection('marks', event)">
+        <i class="fas fa-pen"></i> Marks
+      </a>
+
+      <a href="/logout" class="nav-item logout">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-content">
+
+    <!-- ================= DASHBOARD ================= -->
+    <section id="dashboard" class="content-section active">
+      <h1>Teacher Dashboard</h1>
+
+      <div class="metrics-cards">
+        <div class="metric-card">
+          <div class="card-title">My Courses</div>
+          <div class="card-value" id="myCoursesCount">0</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="card-title">Total Students</div>
+          <div class="card-value" id="totalStudents">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MY COURSES ================= -->
+    <section id="myCourses" class="content-section">
+      <h1>My Courses</h1>
+      <div id="coursesList" class="courses-grid"></div>
+    </section>
+
+    <!-- ================= ATTENDANCE ================= -->
+    <section id="attendance" class="content-section">
+      <h1>Mark Attendance</h1>
+
+      <div class="controls-row">
+        <select id="attendanceCourseSelect">
+          <option value="">Select Course</option>
+        </select>
+
+        <input type="date" id="attendanceDate" />
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Email</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="attendanceTable"></tbody>
+      </table>
+
+      <div style="margin-top: 20px;">
+        <button class="btn primary" onclick="submitAttendance()">
+          Save Attendance
+        </button>
+
+        <button class="btn secondary" onclick="exportAttendancePDF()">
+          Export PDF
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= MARKS ================= -->
+    <section id="marks" class="content-section">
+      <h1>Enter Marks</h1>
+
+      <div class="controls-row">
+        <select id="marksCourseSelect">
+          <option value="">Select Course</option>
+        </select>
+
+        <input type="text"
+               id="assessmentName"
+               placeholder="Assessment (Midterm / Quiz)" />
+
+        <input type="number"
+               id="maxMarks"
+               placeholder="Max Marks" />
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Email</th>
+            <th>Marks</th>
+          </tr>
+        </thead>
+        <tbody id="marksTable"></tbody>
+      </table>
+
+      <div style="margin-top: 20px;">
+        <button type="button" class="btn primary" onclick="submitMarks()">
+  Save Marks
+</button>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ================= JS FILES ================= -->
+<script src="/js/teacher-dashboard.js"></script>
+<script src="/js/teacher-courses.js"></script>
+<script src="/js/teacher-attendance.js"></script>
+<script src="/js/teacher-marks.js"></script>
+
+<!-- ================= SECTION SWITCH ================= -->
+<script>
+function showSection(sectionId, event) {
+  event.preventDefault();
+
+  document.querySelectorAll('.content-section')
+    .forEach(sec => sec.classList.remove('active'));
+
+  document.getElementById(sectionId).classList.add('active');
+
+  document.querySelectorAll('.nav-item')
+    .forEach(item => item.classList.remove('active'));
+
+  event.currentTarget.classList.add('active');
+
+  if (sectionId === 'myCourses') loadMyCourses();
+  if (sectionId === 'attendance') loadAttendanceCourses();
+  if (sectionId === 'marks') loadMarksCourses();
+}
+</script>
+
+</body>
+</html>
